@@ -1,0 +1,32 @@
+.preloader {
+  position:fixed; inset:0; z-index:9999; background:#09090B;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem;
+  transition:opacity .6s var(--ease-out-quint),visibility .6s;
+}
+.preloader.done { opacity:0; visibility:hidden; }
+.preloader-img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  animation: pf 29.5s var(--ease-out-quint) forwards;
+  margin-bottom: 0.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+}
+.preloader-text {
+  font-family:var(--font-serif); font-size:clamp(2.5rem,6vw,5rem);
+  color:var(--text-primary); font-style:italic;
+  opacity:0; animation:pf 29.5s .2s var(--ease-out-quint) forwards;
+}
+.preloader-sub {
+  font-family:var(--font-mono); font-size:1rem;
+  color:var(--text-tertiary); letter-spacing:.15em; text-transform:uppercase;
+  opacity:0; animation:pf 29.5s .4s var(--ease-out-quint) forwards;
+}
+@keyframes pf {
+  0%{opacity:0;transform:translateY(20px)}
+  5%{opacity:1;transform:translateY(0)}
+  95%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-10px)}
+}
